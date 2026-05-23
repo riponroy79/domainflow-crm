@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    ports:
+      - "8091:3000"
+    environment:
+      - NODE_ENV=production
+    env_file:
+      - .env
+    volumes:
+      # Mount your code for live-reloading
+      - .:/app
+      
+      # USE AN ANONYMOUS VOLUME for node_modules. 
+      # This prevents your host OS's node_modules from overwriting the Linux-compiled modules inside the container.
+      - /app/node_modules
+      
+      # BEST PRACTICE FOR SQLITE: Mount the parent directory, not the file itself.
+      # Create a folder named "data" on your host machine and move database.db inside it.
+      - ./data:/app/data
+      
+    restart: unless-stopped
+    # Healthcheck ensures the container restarts if the server stops responding
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://localhost:3000"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s

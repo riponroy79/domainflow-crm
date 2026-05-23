@@ -1,0 +1,8 @@
+{
+  "name": "DomainFlow CRM",
+  "description": "A comprehensive CRM for Domain, Hosting, and SEO services with sales pipeline, automated marketing, and advanced analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
